@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Hive — A strategic bug board game for two players">
+
+  <title>Hive</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐝</text></svg>">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ======== HUD BAR ======== -->
+  <header id="hud-bar">
+    <button id="menu-btn" class="hud-btn" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="hud-center">
+      <span id="turn-indicator" class="turn-indicator">White's Turn</span>
+      <span id="turn-number" class="turn-number">Turn 1</span>
+    </div>
+    <button id="undo-btn" class="hud-btn" aria-label="Undo">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 10h10a5 5 0 0 1 0 10H9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M7 6L3 10l4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <!-- ======== QUEEN WARNING ======== -->
+  <div id="queen-warning" class="queen-warning">
+    ⚠️ You must place your Queen Bee this turn!
+  </div>
+
+  <!-- ======== SVG BOARD ======== -->
+  <main id="board-container">
+    <svg id="board-svg" viewBox="-300 -300 600 600" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <!-- Glow filter for highlights -->
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <filter id="glow-strong" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="6" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <g id="hex-layer"></g>
+      <g id="highlight-layer"></g>
+      <g id="piece-layer"></g>
+    </svg>
+  </main>
+
+  <!-- ======== PASS BUTTON ======== -->
+  <button id="pass-btn" class="pass-btn">No legal moves — Pass Turn</button>
+
+  <!-- ======== HAND PANEL ======== -->
+  <section id="hand-panel" class="hand-panel">
+    <div id="hand-pieces" class="hand-pieces"></div>
+  </section>
+
+  <!-- ======== MENU OVERLAY ======== -->
+  <div id="menu-overlay" class="overlay">
+    <div class="overlay-card">
+      <h1 class="game-title">🐝 Hive</h1>
+      <p class="game-subtitle">A strategic game of creepy crawlies</p>
+      <button id="new-game-btn" class="menu-btn primary">New Game</button>
+      <button id="resume-btn" class="menu-btn secondary">Resume</button>
+    </div>
+  </div>
+
+  <!-- ======== GAME OVER OVERLAY ======== -->
+  <div id="gameover-overlay" class="overlay gameover">
+    <div class="overlay-card">
+      <h2 id="gameover-message" class="gameover-msg">Game Over</h2>
+      <button id="restart-btn" class="menu-btn primary">Play Again</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
